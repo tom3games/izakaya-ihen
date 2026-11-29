@@ -730,6 +730,7 @@ function applyLang() {
   const T = TT()
   document.documentElement.lang = S.lang
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T[el.dataset.t]
+  $('#bHow').setAttribute('aria-label', T.how)
   $('#langTxt').textContent = S.lang === 'ja' ? 'EN' : 'JA'
   $('#bHome').setAttribute('aria-label', S.lang === 'ja' ? 'タイトルへ' : 'Title')
   $('#bX').setAttribute('aria-label', S.lang === 'ja' ? 'Xでポスト' : 'Post on X')
