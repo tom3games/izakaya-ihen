@@ -190,6 +190,9 @@ button{font-family:inherit;color:inherit;font-size:inherit;-webkit-user-select:n
 @media (min-width:900px) and (min-height:561px){ .res{width:min(900px,100%);flex-direction:row;align-items:center;gap:20px} .resSide{flex:0 0 auto;width:340px} }
 #boot-err{position:fixed;inset:auto 8px 8px 8px;z-index:99;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;padding:10px;border-radius:8px}
 #loading{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:50;font-size:12px;font-weight:900;color:rgba(244,236,216,.75);pointer-events:none}
+/* X のアプリの中など背の低い画面: タイトルを上へ詰め、店長の吹き出しを小さくして、スタート画面の広告の場所を空ける（EN・音のボタンは右上、題字は中央なので重ならない） */
+@media (max-height:600px){#vTitle{padding-top:max(40px,calc(env(safe-area-inset-top) + 8px))}.logo .main{margin-top:4px}.logo .main b{font-size:1.2em}.mc .face{width:30px;height:30px}.bubble{font-size:11px;padding:3px 8px;line-height:1.25}}
+@media (max-height:540px){#vTitle{padding-top:max(36px,calc(env(safe-area-inset-top) + 4px))}.tBottom{gap:4px}#bStart.btn.red{min-height:46px}#bMoreT{min-height:34px}.row>.qBtn{width:42px;height:42px;min-height:42px}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
@@ -294,7 +297,7 @@ button{font-family:inherit;color:inherit;font-size:inherit;-webkit-user-select:n
 <script src="sfx.js?v=3"></script>
 <script src="sound.js?v=2"></script>
 <script src="data.js?v=3"></script>
-<script type="module" src="game.js?v=7"></script>
+<script type="module" src="game.js?v=8"></script>
 <script src="support.js?v=7" data-ja="枝豆" data-en="edamame"></script>
 </body>
 </html>
