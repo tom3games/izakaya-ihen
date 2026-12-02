@@ -4,7 +4,7 @@ window.LangMenu = function (btn, o) {
   var NAMES = { ja: '日本語', en: 'English', ko: '한국어' }, CODE = { ja: 'JA', en: 'EN', ko: '한국' }
   if (!document.getElementById('langMenuCss')) {
     var st = document.createElement('style'); st.id = 'langMenuCss'
-    st.textContent = '[data-lm]{display:inline-flex;align-items:center;justify-content:center}[data-lm]::after{content:"";margin-left:5px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8}' +
+    st.textContent = '[data-lm]{display:inline-flex;align-items:center;justify-content:center}[data-lm][hidden]{display:none!important}[data-lm]::after{content:"";margin-left:5px;border:4px solid transparent;border-top:5px solid currentColor;border-bottom:0;opacity:.8}' +
       '#langMenu{position:fixed;z-index:99999;display:flex;flex-direction:column;min-width:132px;background:rgba(18,18,24,.97);border:1px solid rgba(255,255,255,.28);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.5)}#langMenu[hidden]{display:none}' +
       '#langMenu button{height:44px;padding:0 16px;text-align:left;font-weight:700;font-size:15px;line-height:44px;color:#fff;background:none;border:0;border-radius:0;box-shadow:none;margin:0;min-width:0;font-family:"Gothic A1","Apple SD Gothic Neo","Malgun Gothic","Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}' +
       '#langMenu button+button{border-top:1px solid rgba(255,255,255,.12)}#langMenu button[aria-checked="true"]{color:#ffd23f;background:rgba(255,255,255,.1)}#langMenu button[aria-checked="true"]::before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 2px -6px;border-radius:50%;background:#ffd23f}'
