@@ -20,7 +20,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0a0d'/%3E%3Cellipse cx='32' cy='33' rx='16' ry='20' fill='%23c8372d' stroke='%23f4ecd8' stroke-width='3'/%3E%3Ccircle cx='26' cy='30' r='3' fill='%23f4ecd8'/%3E%3Ccircle cx='38' cy='30' r='3' fill='%23f4ecd8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gothic+A1:wght@700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +29,9 @@
   --disp:'Dela Gothic One','Hiragino Sans','Yu Gothic',sans-serif;
 }
 html{background:var(--night);touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 韓国語（2026-12-02） */
+:root:lang(ko){--disp:'Gothic A1','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+html:lang(ko),html:lang(ko) body{font-family:'Gothic A1','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
 html,body{height:100%;color:var(--paper);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;-webkit-tap-highlight-color:transparent;word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere}
 body{overflow:hidden;background:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,canvas{touch-action:manipulation}
@@ -204,7 +207,7 @@ button{font-family:inherit;color:inherit;font-size:inherit;-webkit-user-select:n
 <div id="loading">loading…</div>
 
 <div id="corner">
-  <button id="bLang" type="button" aria-label="Language"><span id="langTxt">EN</span></button>
+  <button id="bLang" type="button" aria-label="Language"><span id="langTxt">JA</span></button>
   <button id="bMute" type="button" aria-label="Sound">
     <svg id="icOn" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
     <svg id="icOff" viewBox="0 0 24 24" hidden><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -296,7 +299,9 @@ button{font-family:inherit;color:inherit;font-size:inherit;-webkit-user-select:n
 <script src="sfx.js?v=3"></script>
 <script src="sound.js?v=2"></script>
 <script src="data.js?v=3"></script>
-<script type="module" src="game.js?v=9"></script>
-<script src="support.js?v=7" data-ja="枝豆" data-en="edamame"></script>
+<script src="ko.js?v=10"></script>
+<script src="lmenu.js?v=10"></script>
+<script type="module" src="game.js?v=10"></script>
+<script src="support.js?v=8" data-ja="枝豆" data-en="edamame" data-ko="풋콩"></script>
 </body>
 </html>

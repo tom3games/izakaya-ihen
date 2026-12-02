@@ -9,6 +9,7 @@ import { setupLook, addBlobShadow, surfaceTex, createFx, look } from './look.js'
 import { drawPayslip, totals } from './payslip.js'
 
 const D = window.IH_DATA
+const LANGS = ['ja', 'en', 'ko']
 const $ = s => document.querySelector(s)
 const STEP = 1 / 60
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
@@ -31,7 +32,8 @@ const MAXD = 13
 
 // ---------- 状態
 const S = {
-  lang: store.get('lang') || ((navigator.language || 'ja').toLowerCase().startsWith('ja') ? 'ja' : 'en'),
+  // 言語: ?lang=ko などで固定 → 保存値 → 端末の言語（ja→ja、ko→ko、それ以外 en）
+  lang: (l => LANGS.includes(l) ? l : LANGS.includes(store.get('lang')) ? store.get('lang') : (n => n.startsWith('ja') ? 'ja' : n.startsWith('ko') ? 'ko' : 'en')((navigator.language || 'ja').toLowerCase()))((new URLSearchParams(location.search).get('lang') || '').slice(0, 2)),
   mode: 'title', time: 0, dbgPause: false, seed: 1,
   x: 1.4, v: 0, dir: 1, face: Math.PI / 2, yaw: 0, pitch: 0, lookIdle: 0,
   inF: 0, inB: 0, keyF: 0, keyB: 0, lookL: 0, lookR: 0, keyL: 0, keyR: 0,
@@ -578,7 +580,7 @@ function judgeNight() {
   S.log.push({ night: S.night, total, found, miss, wrong, ids: S.act.map(a => a.id), missed: missed.map(a => a.id) })
   const ok = !miss && !wrong
   const judge = ok ? T.ok : miss ? T.missT : T.wrongT
-  const line = ok ? (total ? T.foundN.replace('{F}', found).replace('{N}', total) : T.okNone) : miss ? T.missOne.replace('{A}', AK[missed[0].id][S.lang]) + (miss > 1 ? (S.lang === 'ja' ? ` ほか${miss - 1}` : ` +${miss - 1}`) : '') : T.wrongN.replace('{W}', wrong)
+  const line = ok ? (total ? T.foundN.replace('{F}', found).replace('{N}', total) : T.okNone) : miss ? T.missOne.replace('{A}', AK[missed[0].id][S.lang]) + (miss > 1 ? (S.lang === 'ja' ? ` ほか${miss - 1}` : S.lang === 'ko' ? ` 외 ${miss - 1}` : ` +${miss - 1}`) : '') : T.wrongN.replace('{W}', wrong)
   $('#cJudge').textContent = judge; $('#cJudge').className = 'judge ' + (ok ? 'ok' : 'bad'); $('#cLine').textContent = line
   $('#card').hidden = false; clearFx(); Snd.sfx(ok ? 'ok' : 'bad')
   // 見逃した物に札の代わりに光を当てて見せる
@@ -731,8 +733,9 @@ function applyLang() {
   document.documentElement.lang = S.lang
   for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T[el.dataset.t]
   $('#bHow').setAttribute('aria-label', T.how)
-  $('#langTxt').textContent = S.lang === 'ja' ? 'EN' : 'JA'
-  $('#bX').setAttribute('aria-label', S.lang === 'ja' ? 'Xでポスト' : 'Post on X')
+  if (window.__lm) window.__lm.refresh()
+  { const t0 = document.documentElement.dataset.t0 || (document.documentElement.dataset.t0 = document.title); document.title = S.lang === 'ko' ? TT().title : t0 }
+  $('#bX').setAttribute('aria-label', { ja: 'Xでポスト', en: 'Post on X', ko: 'X에 포스트' }[S.lang])
   $('#bMoreX').setAttribute('aria-label', T.close)
   if (S.mode === 'play') setClock()
   if (S.mode === 'result') drawSlip(S.stamped ? 1 : 0)
@@ -799,7 +802,7 @@ function shareText() { const r = S.result, T = TT(); return T.share.replace('{F}
 function xPost() { const text = shareText(); return { text, url: D.PUBLIC_URL, href: `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(D.PUBLIC_URL)}` } }
 function openX() { if (!S.result) return; Snd.sfx('tap'); window.open(xPost().href, '_blank', 'noopener') }
 const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
-function fillMore() { const L = S.lang; $('#moreL').innerHTML = D.others.map(g => `<a href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc(g.url)}og.png" alt="" width="1200" height="630" decoding="async" onerror="this.style.visibility='hidden'"><b>${esc(g[L])}</b><span>${esc(L === 'ja' ? g.dj : g.de)}</span></a>`).join('') }
+function fillMore() { const L = S.lang; $('#moreL').innerHTML = D.others.map(g => `<a href="${esc(g.url)}" target="_blank" rel="noopener"><img src="${esc(g.url)}og.png" alt="" width="1200" height="630" decoding="async" onerror="this.style.visibility='hidden'"><b>${esc(g[L])}</b><span>${esc(L === 'ja' ? g.dj : L === 'ko' ? g.dk : g.de)}</span></a>`).join('') }
 function openMore() { Snd.init(); Snd.sfx('tap'); fillMore(); $('#moreBox').hidden = false }
 function closeMore() { if ($('#moreBox').hidden) return; $('#moreBox').hidden = true; Snd.sfx('tap') }
 // 写真（明細に貼る。最初に見つけた異変の瞬間）
@@ -885,7 +888,7 @@ $('#bMoreT').onclick = openMore; $('#bMoreX').onclick = closeMore
 $('#moreBox').addEventListener('click', e => { if (e.target === e.currentTarget) closeMore() })
 addEventListener('keydown', e => { if (e.key === 'Escape') closeMore() })
 $('#vResult').addEventListener('pointerdown', e => { if (!e.target.closest('button')) finishReveal() })
-$('#bLang').onclick = () => { Snd.init(); S.lang = S.lang === 'ja' ? 'en' : 'ja'; store.set('lang', S.lang); applyLang(); Snd.sfx('tap') }
+window.__lm = LangMenu($('#bLang'), { langs: LANGS, get: () => S.lang, set: l => { Snd.init(); S.lang = l; store.set('lang', S.lang); applyLang(); Snd.sfx('tap') } })
 $('#bMute').onclick = () => { Snd.init(); Snd.setMute(!Snd.muted); syncMute() }
 document.addEventListener('visibilitychange', () => { releaseAll() })
 show('vTitle'); Snd.setTrack('title')
